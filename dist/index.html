@@ -45,6 +45,15 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 .talk-search-feedback p{margin:0}
 #guide-results{margin-bottom:24px}#guide-results li{margin-bottom:6px}#guide-results a{text-decoration:underline}
 .footer-links{flex-wrap:wrap}
+.suggestion-panel{background:#fff;border:1px solid var(--line);border-radius:3px;padding:clamp(18px,4vw,36px)}
+.suggestion-form{display:grid;gap:8px;max-width:620px}
+.suggestion-form label{font-weight:700}
+.suggestion-form input,.suggestion-form textarea{width:100%;padding:10px 12px;border:1px solid #767676;border-radius:3px;color:#111;background:#fff;font:inherit}
+.suggestion-form textarea{resize:vertical}
+.suggestion-form button{justify-self:start;margin-top:6px;min-height:44px;cursor:pointer}
+.suggestion-form :focus-visible{outline:2px solid #24364f;outline-offset:3px}
+.suggestion-help{font-size:14px;margin:10px 0 0}
+.suggestion-help a{text-decoration:underline}
 </style></head>
 <body><div class="topline"></div>
 <header class="wrap"><a class="brand" href="#"><span class="mark">D</span> DUMBASS TO BADASS</a><nav class="nav"><a href="#library">Research</a><a href="#talks">Talks</a><a href="./about.html" class="about-link">About</a><a class="join" href="#library">Start here ↗</a></nav></header>
@@ -92,7 +101,22 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 </div></details></section>
 
 <section class="section wrap"><div class="section-head"><div><div class="kicker">How this library is built</div><h2>Useful without pretending to be perfect</h2></div></div><div class="principles"><div class="principle"><b>Research is traceable</b><p>Peer-reviewed reviews and large studies come first. Plain-language summaries link to the original research.</p></div><div class="principle"><b>Findings have context</b><p>We explain study limits and separate evidence from interpretation and opinion.</p></div><div class="principle"><b>Articles stay readable</b><p>Research summaries aim for fewer than 1,000 words and a clear takeaway.</p></div><div class="principle"><b>Advice is practical</b><p>We favor a next step you can try over a perfect life plan you can’t sustain.</p></div></div></section>
-</main><footer><div class="wrap footerin"><div><a class="brand" href="#"><span class="mark">D</span> DUMBASS TO BADASS</a><p>Know more. Do better.</p></div><div class="footer-links"><a href="#library">Research</a><a href="#talks">Talks</a><a href="#library">Topics</a><a href="./contact.html">Contact</a><a href="./contact.html#suggest-content">Suggest content</a><span>© 2026</span></div></div></footer>
+<section id="suggest-content" class="section wrap" aria-labelledby="suggest-content-title">
+  <div class="suggestion-panel">
+    <h2 id="suggest-content-title">Suggest content</h2>
+    <p>What should we cover next? Tell us what you’d like to see. Add a link if you have one.</p>
+    <form id="suggestion-form" class="suggestion-form" action="https://formsubmit.co/dumbasstobadass@gmail.com" method="post" aria-describedby="suggestion-help">
+      <input type="hidden" name="_subject" value="Content suggestion for Dumbass to Badass">
+      <label for="suggestion-email">Your email</label>
+      <input type="email" id="suggestion-email" name="email" autocomplete="email" maxlength="254" required>
+      <label for="suggestion-message">Your suggestion</label>
+      <textarea id="suggestion-message" name="message" rows="5" maxlength="1200" required></textarea>
+      <button type="submit" class="btn">Send suggestion</button>
+    </form>
+    <p class="suggestion-help" id="suggestion-help"><span id="suggestion-delivery">FormSubmit sends your email address and suggestion to our inbox.</span> You can also <a href="./contact.html">contact us directly</a>.</p>
+  </div>
+</section>
+</main><footer><div class="wrap footerin"><div><a class="brand" href="#"><span class="mark">D</span> DUMBASS TO BADASS</a><p>Know more. Do better.</p></div><div class="footer-links"><a href="#library">Research</a><a href="#talks">Talks</a><a href="#library">Topics</a><a href="./contact.html">Contact Us</a><a href="#suggest-content">Suggest content</a><span>© 2026</span></div></div></footer>
 <dialog id="modal"><div class="dialog-top"><div><span class="kicker">Reading notes</span><h2 id="modalTitle"></h2></div><button id="closeModal" aria-label="Close">×</button></div><div id="modalBody" class="transcript"></div><button id="download" class="btn">Download notes ↧</button></dialog>
 <script>
 const notes={
@@ -182,5 +206,20 @@ document.getElementById("talk-search-clear").addEventListener("click", () => {
   talkSearch.reset();
   filterLibrary();
   talkQuery.focus();
+});
+const suggestionForm = document.getElementById("suggestion-form");
+// FormSubmit requires a served page. A local HTML preview can still create a draft.
+if (location.protocol === "file:") {
+  suggestionForm.querySelector("button").textContent = "Open email draft";
+  document.getElementById("suggestion-delivery").textContent = "In this local preview, your email app opens with the suggestion filled in.";
+}
+suggestionForm.addEventListener("submit", event => {
+  if (location.protocol !== "file:") return;
+  event.preventDefault();
+  const email = suggestionForm.elements.email.value.trim();
+  const message = suggestionForm.elements.message.value.trim();
+  const subject = encodeURIComponent("Content suggestion for Dumbass to Badass");
+  const body = encodeURIComponent(`Reply email: ${email}\r\n\r\n${message}`);
+  location.href = `mailto:dumbasstobadass@gmail.com?subject=${subject}&body=${body}`;
 });
 </script></body></html>
