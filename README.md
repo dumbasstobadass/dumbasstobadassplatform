@@ -31,7 +31,7 @@ The homepage and Contact Us page use Gmail compose links for email and content s
 ## Latest YouTube upload
 
 The **Refresh latest YouTube video** workflow checks the public uploads feed
-every 30 minutes and updates the first Talk Library card when the feed changes.
+every 30 minutes and updates the video card in **Watch Dumbass to Badass** when the feed changes.
 Run it manually from GitHub Actions to refresh sooner. If YouTube stops
 resolving the channel handle, set the repository Actions variable
 `YOUTUBE_CHANNEL_ID` to the public channel ID. A failed fetch leaves the
