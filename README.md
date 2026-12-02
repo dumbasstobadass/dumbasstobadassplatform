@@ -12,6 +12,12 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 Open http://127.0.0.1:8000/. Check section navigation, topic disclosures and reading-guide dialogs and downloads. The site loads Google Fonts stylesheets and speaker images from their original external URLs. Talk and reference links also point to their original external sources.
 
+For in-page YouTube playback on Windows, run `py scripts/preview_site.py`.
+The launcher opens the site over loopback HTTP on an available port. Keep the
+terminal open while you use the site. YouTube requires a browser referrer for
+embedded playback, which browsers generally omit when opening `index.html`
+directly from disk.
+
 ## Recovery notes
 
 - `.openai/hosting.json` records the original Sites project and document root. This import does not deploy to it.
