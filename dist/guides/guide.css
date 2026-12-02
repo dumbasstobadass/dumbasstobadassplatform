@@ -1,34 +1,28 @@
-:root {
-  color-scheme: light;
-  font-family: 'Nunito Sans', system-ui, sans-serif;
-  background: #24364f;
-  color: #101114;
-}
-* { box-sizing: border-box; }
-body { margin: 0; border-top: 4px solid #111; }
-.guide-wrap { width: min(760px, calc(100% - 30px)); margin: auto; }
-.site-nav { padding: 20px 0; color: #fff; }
+body { border-top: 4px solid var(--lime); }
+.guide-wrap { width: min(790px, calc(100% - 32px)); margin-inline: auto; }
+.site-nav { padding-block: 18px; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .guide {
-  background: #fff;
-  border: 1px solid #d4d5d8;
-  border-radius: 3px;
-  padding: clamp(18px, 5vw, 48px);
-  margin-bottom: 36px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top-color: var(--lime);
+  padding: clamp(18px, 5vw, 52px);
+  margin-bottom: 28px;
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
-h1, h2, h3 { line-height: 1.2; }
-h1 { font-size: clamp(30px, 5vw, 46px); margin: 12px 0 20px; }
-h2 { font-size: 25px; margin-bottom: 12px; }
-h3 { font-size: 19px; margin: 24px 0 8px; }
-p { margin: 0 0 14px; }
-a { color: inherit; text-underline-offset: .2em; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.reading-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-.reading-nav a { padding: 5px 0; }
-.guide section { border-top: 1px solid #d4d5d8; margin-top: 24px; scroll-margin-top: 12px; }
+.guide h1 { font-size: clamp(38px, 7vw, 72px); margin-bottom: 18px; }
+.guide h2 { font-size: clamp(28px, 4vw, 40px); margin: 18px 0 12px; }
+.guide h3 { font-size: 26px; margin: 24px 0 8px; }
+.guide p { max-width: 68ch; }
+.guide a { color: var(--lime); }
+.guide a:hover { color: var(--white); }
+.reading-nav { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.reading-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.guide section { border-top: 1px solid var(--line); margin-top: 24px; scroll-margin-top: 12px; }
 .source-list { padding-left: 1.5em; }
 .source-list li { margin-bottom: 12px; }
-.source-list span { display: block; color: #41444b; }
+.source-list span { display: block; color: var(--muted); }
 .cite { margin-inline-start: .16em; }
-.reading-time { margin-top: 12px; color: #41444b; }
-.page-footer { display: flex; flex-wrap: wrap; gap: 12px 20px; color: #fff; padding-bottom: 24px; }
+.reading-time { margin-top: 10px; color: var(--muted); }
+.page-footer { display: flex; flex-wrap: wrap; gap: 12px 20px; padding-bottom: 24px; }

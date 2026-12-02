@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("./fonts/barlow-condensed-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/dm-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --black: #101010;
+  --panel: #191919;
+  --white: #f4f1e8;
+  --muted: #c5c2b9;
+  --lime: #d9ff3f;
+  --line: #595950;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "DM Sans", system-ui, sans-serif;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--body);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3 { margin: 0 0 .45em; font: 800 2rem/1 var(--display); }
+p { margin: 0 0 1rem; line-height: 1.6; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { color: var(--lime); }
+button, input { font: inherit; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+::selection { background: var(--lime); color: var(--black); }
