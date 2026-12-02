@@ -51,7 +51,8 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 .channel-panel h2{margin:0 0 8px;font-size:clamp(21px,3vw,29px)}
 .channel-links{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:4px}
 .channel-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
-.channel-panel .latest-upload{max-width:400px;margin-top:14px}
+.latest-uploads{margin:14px 0}
+.latest-uploads:not(:has(.latest-upload)){display:none}
 .latest-upload-link{display:block}
 .latest-upload-link:hover .talk-title{text-decoration:underline}
 @media(max-width:420px){header.wrap{height:auto;min-height:78px;flex-wrap:wrap;gap:8px;padding:10px 0}}
@@ -72,21 +73,23 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 <section class="wrap hero"><div class="hero-copy"><div class="eyebrow">KNOW MORE. DO BETTER.</div><h1 id="heroTitle">LESS LOST.<br><em>MORE CAPABLE.</em></h1><p>Nobody gives you a practice round for a job search, a first date, or the day you learn what an early cancellation fee is. Here’s a library for those days. Pick the thing you’re dealing with and see what you can do next.</p><div class="actions"><a class="btn" href="#library">Explore the library <span>↗</span></a><a class="btn secondary" href="#library">See the research summaries</a><a class="btn secondary" href="#talks">Go to the Talk Library</a></div></div><div class="hero-art" id="heroArt"><div class="art-caption"><span class="kicker">THE FIELD GUIDE</span><strong>THE CLIMB IS YOURS.</strong></div><img class="hero-illustration mountain-photo" src="./images/alpine-summit.png" alt="Snow-covered alpine peak in morning light"></div></section>
 <section id="socials" class="wrap channel-panel" aria-labelledby="channels-title">
   <h2 id="channels-title">Watch Dumbass to Badass</h2>
-  <nav class="channel-links" aria-label="Social channels">
-    <a href="https://www.youtube.com/@DumbasstoBadass">YouTube</a>
-    <a href="https://www.tiktok.com/@dumbasstobadass">TikTok</a>
-    <a href="https://www.instagram.com/dumbasstobadass/">Instagram</a>
-  </nav>
+  <div class="grid3 latest-uploads">
 <!-- Latest YouTube upload: start -->
 <article class="card latest-upload">
   <a href="https://www.youtube.com/watch?v=rTfd1pVze6o" class="latest-upload-link" data-youtube-id="rTfd1pVze6o">
     <span class="speaker-media"><img src="https://img.youtube.com/vi/rTfd1pVze6o/hqdefault.jpg" alt="" loading="lazy"><span class="media-play">Play video</span></span>
-    <span class="tag">Dumbass to Badass · Latest upload</span>
+    <span class="tag">Dumbass to Badass</span>
     <h3 class="talk-title">Strike when inspiration is hot - @jimrohn</h3>
   </a>
   <p><time datetime="2025-07-27">July 27, 2025</time></p>
 </article>
 <!-- Latest YouTube upload: end -->
+  </div>
+  <nav class="channel-links" aria-label="Social channels">
+    <a href="https://www.youtube.com/@DumbasstoBadass">YouTube</a>
+    <a href="https://www.tiktok.com/@dumbasstobadass">TikTok</a>
+    <a href="https://www.instagram.com/dumbasstobadass/">Instagram</a>
+  </nav>
 </section>
 <section id="talks" class="speaker"><div class="wrap"><div class="section-head"><div><div class="kicker">The talk library</div><h2>Talks worth your time</h2></div><p>Pick a talk. If something sticks, check for notes or a transcript so you can come back to it.</p></div><div class="talk-search-feedback" id="talk-search-feedback" hidden>
   <p id="talk-search-status" role="status" tabindex="-1"></p>
@@ -245,26 +248,28 @@ document.getElementById("talk-search-clear").addEventListener("click", () => {
   filterLibrary();
   talkQuery.focus();
 });
-const latestVideo = document.querySelector(".latest-upload-link[data-youtube-id]");
+const latestVideos = document.querySelectorAll(".latest-upload-link[data-youtube-id]");
 const videoDialog = document.getElementById("latest-video-dialog");
 const videoPlayer = document.getElementById("latest-video-player");
 
-if (latestVideo && typeof videoDialog.showModal === "function") {
-  latestVideo.setAttribute("aria-haspopup", "dialog");
-  latestVideo.addEventListener("click", event => {
-    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const title = latestVideo.querySelector(".talk-title").textContent;
-    const frame = document.createElement("iframe");
-    frame.title = title;
-    frame.src = `https://www.youtube-nocookie.com/embed/${latestVideo.dataset.youtubeId}?autoplay=1`;
-    frame.allow = "autoplay; encrypted-media; picture-in-picture";
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    document.getElementById("latest-video-title").textContent = title;
-    document.getElementById("latest-video-external").href = latestVideo.href;
-    videoPlayer.replaceChildren(frame);
-    videoDialog.showModal();
+if (typeof videoDialog.showModal === "function") {
+  latestVideos.forEach(latestVideo => {
+    latestVideo.setAttribute("aria-haspopup", "dialog");
+    latestVideo.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const title = latestVideo.querySelector(".talk-title").textContent;
+      const frame = document.createElement("iframe");
+      frame.title = title;
+      frame.src = `https://www.youtube-nocookie.com/embed/${latestVideo.dataset.youtubeId}?autoplay=1`;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      document.getElementById("latest-video-title").textContent = title;
+      document.getElementById("latest-video-external").href = latestVideo.href;
+      videoPlayer.replaceChildren(frame);
+      videoDialog.showModal();
+    });
   });
   videoDialog.addEventListener("close", () => videoPlayer.replaceChildren());
 }

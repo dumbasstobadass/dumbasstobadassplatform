@@ -28,12 +28,12 @@ Use three to five relevant sources. Include at least one peer-reviewed meta-anal
 
 The homepage and Contact Us page use Gmail compose links for email and content suggestions.
 
-## Latest YouTube upload
+## Recent YouTube uploads
 
 The **Refresh latest YouTube video** workflow checks the public uploads feed
-every 30 minutes and updates the video card in **Watch Dumbass to Badass** when the feed changes.
+every 30 minutes and updates the three most recent video cards in **Watch Dumbass to Badass**.
 Run it manually from GitHub Actions to refresh sooner. If YouTube stops
 resolving the channel handle, set the repository Actions variable
 `YOUTUBE_CHANNEL_ID` to the public channel ID. A failed fetch leaves the
-existing card in place. The workflow updates GitHub only. Any separately
+existing cards in place. The workflow updates GitHub only. Any separately
 hosted copy needs its normal deployment to pick up a new card.

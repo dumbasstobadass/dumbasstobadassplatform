@@ -1,4 +1,4 @@
-"""Refresh the featured Talk Library card from the public YouTube uploads feed."""
+"""Refresh the three most recent public YouTube uploads."""
 
 from datetime import datetime
 from html import escape
@@ -44,7 +44,7 @@ def channel_id():
     raise ValueError("Could not resolve the channel handle. Set YOUTUBE_CHANNEL_ID to the channel’s public ID.")
 
 
-def latest_video(identifier):
+def latest_videos(identifier):
     feed = ET.fromstring(fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={identifier}"))
     feed_id = feed.findtext("yt:channelId", namespaces=NAMESPACES)
     atom_id = feed.findtext("atom:id", namespaces=NAMESPACES)
@@ -64,17 +64,15 @@ def latest_video(identifier):
         if not re.fullmatch(VIDEO_ID, video_id) or not title or not published:
             raise ValueError("The YouTube feed contained incomplete video metadata")
         videos.append((datetime.fromisoformat(published.replace("Z", "+00:00")), video_id, title))
-    return max(videos, default=None)
+    return sorted(videos, reverse=True)[:3]
 
 
 def card(video):
-    if video is None:
-        return ""
     published, video_id, title = video
     return f"""<article class="card latest-upload">
   <a href="https://www.youtube.com/watch?v={video_id}" class="latest-upload-link" data-youtube-id="{video_id}">
     <span class="speaker-media"><img src="https://img.youtube.com/vi/{video_id}/hqdefault.jpg" alt="" loading="lazy"><span class="media-play">Play video</span></span>
-    <span class="tag">Dumbass to Badass · Latest upload</span>
+    <span class="tag">Dumbass to Badass</span>
     <h3 class="talk-title">{escape(title)}</h3>
   </a>
   <p><time datetime="{published.date().isoformat()}">{published:%B %d, %Y}</time></p>
@@ -83,7 +81,7 @@ def card(video):
 
 
 def main():
-    rendered = card(latest_video(channel_id()))
+    rendered = "".join(card(video) for video in latest_videos(channel_id()))
     page = Path(__file__).resolve().parents[1] / "dist" / "index.html"
     original = page.read_text(encoding="utf-8")
     if original.count(START) != 1 or original.count(END) != 1:
