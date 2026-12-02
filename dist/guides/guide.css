@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light;
+  font-family: 'Nunito Sans', system-ui, sans-serif;
+  background: #24364f;
+  color: #101114;
+}
+* { box-sizing: border-box; }
+body { margin: 0; border-top: 4px solid #111; }
+.guide-wrap { width: min(760px, calc(100% - 30px)); margin: auto; }
+.site-nav { padding: 20px 0; color: #fff; }
+.guide {
+  background: #fff;
+  border: 1px solid #d4d5d8;
+  border-radius: 3px;
+  padding: clamp(18px, 5vw, 48px);
+  margin-bottom: 36px;
+  line-height: 1.65;
+}
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(30px, 5vw, 46px); margin: 12px 0 20px; }
+h2 { font-size: 25px; margin-bottom: 12px; }
+h3 { font-size: 19px; margin: 24px 0 8px; }
+p { margin: 0 0 14px; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.reading-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.reading-nav a { padding: 5px 0; }
+.guide section { border-top: 1px solid #d4d5d8; margin-top: 24px; scroll-margin-top: 12px; }
+.source-list { padding-left: 1.5em; }
+.source-list li { margin-bottom: 12px; }
+.source-list span { display: block; color: #41444b; }
+.cite { margin-inline-start: .16em; }

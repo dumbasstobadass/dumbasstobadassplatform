@@ -17,3 +17,9 @@ Open http://127.0.0.1:8000/. Check section navigation, topic disclosures and rea
 - `.openai/hosting.json` records the original Sites project and document root. This import does not deploy to it.
 - The original tree contains two unreferenced Copperplate Gothic font binaries with all-rights-reserved notices. They were recovered locally and are excluded from this public repository pending confirmation of redistribution rights.
 - `OPS_OS_GITHUB_PUBLISH_PROTOCOL.md` preserves the later source-only workflow document with its private mirror identifier redacted. Its publishing instructions describe the historical workflow.
+
+## Library guide standard
+
+Guide pages live in `dist/guides/` and share `guide.css`. Give each guide a one-minute quick take, a three-minute path, and a six-minute path that adds examples, limits, or a practical exercise. The reading paths build on one another and times are approximate.
+
+Use three to five relevant sources. Include at least one peer-reviewed meta-analysis, systematic review, or large study. Add reputable reporting or expert guidance where it contributes a distinct perspective. Identify what each source supports, distinguish research findings from practical suggestions, and link to the originals at the bottom.
