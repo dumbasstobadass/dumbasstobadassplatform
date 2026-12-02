@@ -1,1 +1,19 @@
-# dumbasstobadassplatform
+# Dumbass to Badass
+
+Recovered from the original ChatGPT Sites Git repository. The public site matches saved Sites version 26, source commit `4680259c892c510335228c3ac3d30ad5feb5a233`. Version 19 was preserved in the original repository at `47916c87e68a9071488618639b26fbc5ed68e291`.
+
+## Local development
+
+This is a buildless static site. The editable markup, CSS, JavaScript and site content are in `dist/index.html`. The local hero image is in `dist/images/`. Serve `dist/` with Python 3 from the repository root.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open http://127.0.0.1:8000/. Check section navigation, topic disclosures and reading-guide dialogs and downloads. The site loads Google Fonts stylesheets and speaker images from their original external URLs. Talk and reference links also point to their original external sources.
+
+## Recovery notes
+
+- `.openai/hosting.json` records the original Sites project and document root. This import does not deploy to it.
+- The original tree contains two unreferenced Copperplate Gothic font binaries with all-rights-reserved notices. They were recovered locally and are excluded from this public repository pending confirmation of redistribution rights.
+- `OPS_OS_GITHUB_PUBLISH_PROTOCOL.md` preserves the later source-only workflow document with its private mirror identifier redacted. Its publishing instructions describe the historical workflow.
