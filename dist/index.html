@@ -20,7 +20,7 @@ header{height:78px;display:flex;align-items:center;justify-content:space-between
 .font-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.font-card{background:#fff;border:1px solid #ccc;color:#080808;text-align:left;padding:20px;cursor:pointer;border-radius:2px}.font-card:hover,.font-card.active{border-color:#111;box-shadow:0 0 20px #0001}.font-card span{display:block;font:10px 'Nunito Sans',sans-serif;letter-spacing:.04em;color:#555;margin-bottom:19px}.font-card strong{display:block;font-size:clamp(22px,3vw,38px);line-height:1.05;text-transform:uppercase;letter-spacing:.02em}.font-card small{display:block;color:#444;font:300 11px 'Nunito Sans',sans-serif;margin-top:17px}.font-note{font:300 11px/1.6 'Nunito Sans',sans-serif;color:#333;margin:12px 0 0}
 .lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lane{display:flex;gap:15px;align-items:center;background:#fff;border:1px solid #d3d3d3;padding:16px;border-radius:3px}.lane .icon{width:40px;height:40px;border:1px solid #888;border-radius:50%;display:grid;place-items:center;font-size:17px;color:#111}.lane strong{font:700 13px 'Nunito Sans',sans-serif;letter-spacing:.01em;text-transform:uppercase}.lane small{display:block;color:#444;font:300 11px 'Nunito Sans',sans-serif;margin-top:5px}.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.principle{border-top:1px solid #aaa;padding:15px 6px}.principle b{font:700 12px 'Nunito Sans',sans-serif;letter-spacing:.015em;text-transform:uppercase}.principle p{font:300 12px/1.7 'Nunito Sans',sans-serif;color:#333;margin:8px 0 0}
 footer{background:#19304a;border-top:1px solid #ffffff35;color:#fff;padding:36px 0}.footerin{display:flex;justify-content:space-between;align-items:center}.footerin p{font:300 11px 'Nunito Sans',sans-serif;color:#ddd;margin:8px 0 0}.footer-links{display:flex;gap:18px;color:#eee;font:10px 'Nunito Sans',sans-serif;letter-spacing:.02em;text-transform:uppercase}dialog{border:1px solid #555;border-radius:3px;padding:26px;max-width:600px;width:calc(100% - 32px);box-shadow:0 20px 80px #0004;color:#080808;background:#fff}dialog::backdrop{background:#0009}.dialog-top{display:flex;justify-content:space-between;align-items:start}.dialog-top button{border:0;background:none;color:#111;font-size:24px;cursor:pointer}.transcript{font:300 14px/1.8 'Nunito Sans',sans-serif;color:#222;max-height:55vh;overflow:auto}.transcript h2{font:700 24px 'Nunito Sans',sans-serif;text-transform:uppercase}
-@media(max-width:760px){.wrap{width:min(100% - 30px,600px)}.nav{gap:12px}.nav a:not(.join):not(.about-link){display:none}.hero{grid-template-columns:1fr;padding:55px 0 39px;gap:28px;min-height:unset}h1{letter-spacing:.02em}.hero-art{min-height:285px}.ribbon .wrap{flex-direction:column;align-items:start;gap:6px}.section{padding:48px 0}.section-head{display:block}.section-head p{margin-top:11px}.grid3,.lanes{grid-template-columns:1fr}.split{grid-template-columns:1fr;padding:25px;gap:20px}.principles{grid-template-columns:1fr 1fr}.font-grid{grid-template-columns:1fr}.section.wrap:not(.visual-options),.speaker>.wrap{padding:24px;margin:14px auto}.footerin{display:block}.footer-links{margin-top:19px;flex-wrap:wrap}}
+@media(max-width:760px){.wrap{width:min(100% - 30px,600px)}.nav{gap:12px}.nav a:not(.join):not(.about-link):not(.socials-link){display:none}.hero{grid-template-columns:1fr;padding:55px 0 39px;gap:28px;min-height:unset}h1{letter-spacing:.02em}.hero-art{min-height:285px}.ribbon .wrap{flex-direction:column;align-items:start;gap:6px}.section{padding:48px 0}.section-head{display:block}.section-head p{margin-top:11px}.grid3,.lanes{grid-template-columns:1fr}.split{grid-template-columns:1fr;padding:25px;gap:20px}.principles{grid-template-columns:1fr 1fr}.font-grid{grid-template-columns:1fr}.section.wrap:not(.visual-options),.speaker>.wrap{padding:24px;margin:14px auto}.footerin{display:block}.footer-links{margin-top:19px;flex-wrap:wrap}}
 
 .hero-art{background:#24364f;border:1px solid #ffffff45;min-height:380px;overflow:hidden}.hero-art:before,.hero-art:after{display:none}.hero-illustration{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}.traveler-illustration,.color-illustration{opacity:0;visibility:hidden}.art-caption{position:absolute;z-index:3;top:22px;left:22px;color:#fff;text-shadow:0 1px 8px #0008}.art-caption strong{display:block;font:700 15px 'Nunito Sans',sans-serif;letter-spacing:.03em;margin-top:8px}.art-caption .kicker{color:#fff}.color-illustration{position:absolute;inset:0;background:linear-gradient(135deg,#762e40 0 48%,#23364f 48% 100%);display:flex;flex-direction:column;justify-content:center;padding:45px;color:#fff}.color-illustration span{font:500 10px 'Nunito Sans',sans-serif;letter-spacing:.12em}.color-illustration b{font:700 clamp(40px,5vw,68px)/1.04 'Nunito Sans',sans-serif;letter-spacing:.02em;margin-top:20px}.color-illustration i{position:absolute;width:180px;height:180px;border:1px solid #ffffff55;border-radius:50%;right:26px;bottom:-42px}.hero-art.art-traveler .mountain-illustration,.hero-art.art-color .mountain-illustration{opacity:0;visibility:hidden}.hero-art.art-traveler .traveler-illustration{opacity:1;visibility:visible}.hero-art.art-color .color-illustration{opacity:1;visibility:visible}.section.wrap:not(.visual-options){background:#fff;color:#080808;padding:40px;margin:22px auto;border:1px solid #d7d8db}.speaker{background:transparent;border:0;color:#080808;padding:0}.speaker>.wrap{background:#fff;color:#080808;padding:40px;margin:22px auto;border:1px solid #d7d8db}.speaker .section-head p{color:#333}.speaker .card{background:#fff}.ribbon{background:#19304a;color:#fff}.topline{background:#762e40}.footerin .mark{border-color:#fff;color:#fff}
 
@@ -53,16 +53,23 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 .channel-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .latest-upload-link{display:block}
 .latest-upload-link:hover .talk-title{text-decoration:underline}
+@media(max-width:420px){header.wrap{height:auto;min-height:78px;flex-wrap:wrap;gap:8px;padding:10px 0}}
+#latest-video-dialog{max-width:820px;padding:clamp(12px,3vw,24px)}
+#latest-video-dialog .dialog-top{gap:12px}
+#latest-video-dialog h2{font-size:clamp(18px,3vw,26px)}
+#latest-video-player{aspect-ratio:16/9;background:#111}
+#latest-video-player iframe{display:block;width:100%;height:100%;border:0}
+#latest-video-external{display:inline-block;margin-top:14px;text-decoration:underline}
 </style></head>
 <body><div class="topline"></div>
-<header class="wrap"><a class="brand" href="#"><span class="mark">D</span> DUMBASS TO BADASS</a><nav class="nav"><a href="#library">Research</a><a href="#talks">Talks</a><a href="./about.html" class="about-link">About</a><a class="join" href="#library">Start here ↗</a></nav></header>
+<header class="wrap"><a class="brand" href="#"><span class="mark">D</span> DUMBASS TO BADASS</a><nav class="nav"><a href="#library">Research</a><a href="#talks">Talks</a><a href="./about.html" class="about-link">About</a><a href="#socials" class="socials-link">Socials</a><a class="join" href="#library">Start here ↗</a></nav></header>
 <form class="wrap talk-search" id="talk-search" role="search" aria-label="Search the library">
   <input type="search" id="talk-query" aria-label="Search talks and guides" placeholder="Search by speaker, title, or topic" aria-controls="talk-results guide-results">
   <button type="submit">Search</button>
 </form>
 <main>
 <section class="wrap hero"><div class="hero-copy"><div class="eyebrow">KNOW MORE. DO BETTER.</div><h1 id="heroTitle">LESS LOST.<br><em>MORE CAPABLE.</em></h1><p>Nobody gives you a practice round for a job search, a first date, or the day you learn what an early cancellation fee is. Here’s a library for those days. Pick the thing you’re dealing with and see what you can do next.</p><div class="actions"><a class="btn" href="#library">Explore the library <span>↗</span></a><a class="btn secondary" href="#library">See the research summaries</a><a class="btn secondary" href="#talks">Go to the Talk Library</a></div></div><div class="hero-art" id="heroArt"><div class="art-caption"><span class="kicker">THE FIELD GUIDE</span><strong>THE CLIMB IS YOURS.</strong></div><img class="hero-illustration mountain-photo" src="./images/alpine-summit.png" alt="Snow-covered alpine peak in morning light"></div></section>
-<section class="wrap channel-panel" aria-labelledby="channels-title">
+<section id="socials" class="wrap channel-panel" aria-labelledby="channels-title">
   <h2 id="channels-title">Watch Dumbass to Badass</h2>
   <nav class="channel-links" aria-label="Social channels">
     <a href="https://www.youtube.com/@DumbasstoBadass">YouTube</a>
@@ -78,8 +85,8 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 <div class="grid3" id="talk-results">
 <!-- Latest YouTube upload: start -->
 <article class="card latest-upload">
-  <a href="https://www.youtube.com/watch?v=rTfd1pVze6o" class="latest-upload-link">
-    <span class="speaker-media"><img src="https://img.youtube.com/vi/rTfd1pVze6o/hqdefault.jpg" alt="" loading="lazy"><span class="media-play">Watch on YouTube</span></span>
+  <a href="https://www.youtube.com/watch?v=rTfd1pVze6o" class="latest-upload-link" data-youtube-id="rTfd1pVze6o">
+    <span class="speaker-media"><img src="https://img.youtube.com/vi/rTfd1pVze6o/hqdefault.jpg" alt="" loading="lazy"><span class="media-play">Play video</span></span>
     <span class="tag">Dumbass to Badass · Latest upload</span>
     <h3 class="talk-title">Strike when inspiration is hot - @jimrohn</h3>
   </a>
@@ -138,8 +145,16 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
     <p>What should we cover next? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dumbasstobadass%40gmail.com&amp;su=Content%20suggestion%20for%20Dumbass%20to%20Badass" target="_blank" rel="noopener">Contact us</a></p>
   </div>
 </section>
-</main><footer><div class="wrap footerin"><div><a class="brand" href="#"><span class="mark">D</span> DUMBASS TO BADASS</a><p>Know more. Do better.</p></div><div class="footer-links"><a href="#library">Research</a><a href="#talks">Talks</a><a href="#library">Topics</a><a href="./contact.html">Contact Us</a><span>© 2026</span></div></div></footer>
+</main><footer><div class="wrap footerin"><div><a class="brand" href="#"><span class="mark">D</span> DUMBASS TO BADASS</a><p>Know more. Do better.</p></div><div class="footer-links"><a href="#library">Research</a><a href="#talks">Talks</a><a href="#library">Topics</a><a href="./contact.html">Contact Us</a><a href="#socials">Socials</a><span>© 2026</span></div></div></footer>
 <dialog id="modal"><div class="dialog-top"><div><span class="kicker">Reading notes</span><h2 id="modalTitle"></h2></div><button id="closeModal" aria-label="Close">×</button></div><div id="modalBody" class="transcript"></div><button id="download" class="btn">Download notes ↧</button></dialog>
+<dialog id="latest-video-dialog" aria-labelledby="latest-video-title">
+  <div class="dialog-top">
+    <h2 id="latest-video-title"></h2>
+    <form method="dialog"><button type="submit" aria-label="Close video">×</button></form>
+  </div>
+  <div id="latest-video-player"></div>
+  <a id="latest-video-external" target="_blank" rel="noopener">Open on YouTube</a>
+</dialog>
 <script>
 const notes={
 mel:{title:"Mel Robbins — Start before you feel ready",text:"This is an original reading guide, not a transcript of a copyrighted talk.\n\nTHE IDEA\nMotivation often follows action. When a task feels intimidating, shrink the first move until it is concrete and doable.\n\nTRY THIS\nName one task you are avoiding. Write the smallest visible action that would count as starting. Set a five-minute timer and do only that.\n\nREFLECT\nWhat changed once you began? What would make the next start easier?\n\nSOURCE NOTE\nFind Mel Robbins’ talks through her official channels. This guide summarizes a general theme and is not a verbatim transcript."},
@@ -229,4 +244,27 @@ document.getElementById("talk-search-clear").addEventListener("click", () => {
   filterLibrary();
   talkQuery.focus();
 });
+const latestVideo = document.querySelector(".latest-upload-link[data-youtube-id]");
+const videoDialog = document.getElementById("latest-video-dialog");
+const videoPlayer = document.getElementById("latest-video-player");
+
+if (latestVideo && typeof videoDialog.showModal === "function") {
+  latestVideo.setAttribute("aria-haspopup", "dialog");
+  latestVideo.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const title = latestVideo.querySelector(".talk-title").textContent;
+    const frame = document.createElement("iframe");
+    frame.title = title;
+    frame.src = `https://www.youtube-nocookie.com/embed/${latestVideo.dataset.youtubeId}?autoplay=1`;
+    frame.allow = "autoplay; encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    document.getElementById("latest-video-title").textContent = title;
+    document.getElementById("latest-video-external").href = latestVideo.href;
+    videoPlayer.replaceChildren(frame);
+    videoDialog.showModal();
+  });
+  videoDialog.addEventListener("close", () => videoPlayer.replaceChildren());
+}
 </script></body></html>

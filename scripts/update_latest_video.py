@@ -72,8 +72,8 @@ def card(video):
         return ""
     published, video_id, title = video
     return f"""<article class="card latest-upload">
-  <a href="https://www.youtube.com/watch?v={video_id}" class="latest-upload-link">
-    <span class="speaker-media"><img src="https://img.youtube.com/vi/{video_id}/hqdefault.jpg" alt="" loading="lazy"><span class="media-play">Watch on YouTube</span></span>
+  <a href="https://www.youtube.com/watch?v={video_id}" class="latest-upload-link" data-youtube-id="{video_id}">
+    <span class="speaker-media"><img src="https://img.youtube.com/vi/{video_id}/hqdefault.jpg" alt="" loading="lazy"><span class="media-play">Play video</span></span>
     <span class="tag">Dumbass to Badass · Latest upload</span>
     <h3 class="talk-title">{escape(title)}</h3>
   </a>
