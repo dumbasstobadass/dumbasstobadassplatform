@@ -46,14 +46,7 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 #guide-results{margin-bottom:24px}#guide-results li{margin-bottom:6px}#guide-results a{text-decoration:underline}
 .footer-links{flex-wrap:wrap}
 .suggestion-panel{background:#fff;border:1px solid var(--line);border-radius:3px;padding:clamp(18px,4vw,36px)}
-.suggestion-form{display:grid;gap:8px;max-width:620px}
-.suggestion-form label{font-weight:700}
-.suggestion-form input,.suggestion-form textarea{width:100%;padding:10px 12px;border:1px solid #767676;border-radius:3px;color:#111;background:#fff;font:inherit}
-.suggestion-form textarea{resize:vertical}
-.suggestion-form button{justify-self:start;margin-top:6px;min-height:44px;cursor:pointer}
-.suggestion-form :focus-visible{outline:2px solid #24364f;outline-offset:3px}
-.suggestion-help{font-size:14px;margin:10px 0 0}
-.suggestion-help a{text-decoration:underline}
+.suggestion-panel a{text-decoration:underline;overflow-wrap:anywhere}
 </style></head>
 <body><div class="topline"></div>
 <header class="wrap"><a class="brand" href="#"><span class="mark">D</span> DUMBASS TO BADASS</a><nav class="nav"><a href="#library">Research</a><a href="#talks">Talks</a><a href="./about.html" class="about-link">About</a><a class="join" href="#library">Start here ↗</a></nav></header>
@@ -104,16 +97,8 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 <section id="suggest-content" class="section wrap" aria-labelledby="suggest-content-title">
   <div class="suggestion-panel">
     <h2 id="suggest-content-title">Suggest content</h2>
-    <p>What should we cover next? Tell us what you’d like to see. Add a link if you have one.</p>
-    <form id="suggestion-form" class="suggestion-form" action="https://formsubmit.co/dumbasstobadass@gmail.com" method="post" aria-describedby="suggestion-help">
-      <input type="hidden" name="_subject" value="Content suggestion for Dumbass to Badass">
-      <label for="suggestion-email">Your email</label>
-      <input type="email" id="suggestion-email" name="email" autocomplete="email" maxlength="254" required>
-      <label for="suggestion-message">Your suggestion</label>
-      <textarea id="suggestion-message" name="message" rows="5" maxlength="1200" required></textarea>
-      <button type="submit" class="btn">Send suggestion</button>
-    </form>
-    <p class="suggestion-help" id="suggestion-help"><span id="suggestion-delivery">FormSubmit sends your email address and suggestion to our inbox.</span> You can also <a href="./contact.html">contact us directly</a>.</p>
+    <p>What should we cover next? We’d love to hear what you’d like to see. Add a link if you have one.</p>
+    <p>Contact us at <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dumbasstobadass%40gmail.com&amp;su=Content%20suggestion%20for%20Dumbass%20to%20Badass" target="_blank" rel="noopener">dumbasstobadass@gmail.com</a>.</p>
   </div>
 </section>
 </main><footer><div class="wrap footerin"><div><a class="brand" href="#"><span class="mark">D</span> DUMBASS TO BADASS</a><p>Know more. Do better.</p></div><div class="footer-links"><a href="#library">Research</a><a href="#talks">Talks</a><a href="#library">Topics</a><a href="./contact.html">Contact Us</a><a href="#suggest-content">Suggest content</a><span>© 2026</span></div></div></footer>
@@ -206,20 +191,5 @@ document.getElementById("talk-search-clear").addEventListener("click", () => {
   talkSearch.reset();
   filterLibrary();
   talkQuery.focus();
-});
-const suggestionForm = document.getElementById("suggestion-form");
-// FormSubmit requires a served page. A local HTML preview can still create a draft.
-if (location.protocol === "file:") {
-  suggestionForm.querySelector("button").textContent = "Open email draft";
-  document.getElementById("suggestion-delivery").textContent = "In this local preview, your email app opens with the suggestion filled in.";
-}
-suggestionForm.addEventListener("submit", event => {
-  if (location.protocol !== "file:") return;
-  event.preventDefault();
-  const email = suggestionForm.elements.email.value.trim();
-  const message = suggestionForm.elements.message.value.trim();
-  const subject = encodeURIComponent("Content suggestion for Dumbass to Badass");
-  const body = encodeURIComponent(`Reply email: ${email}\r\n\r\n${message}`);
-  location.href = `mailto:dumbasstobadass@gmail.com?subject=${subject}&body=${body}`;
 });
 </script></body></html>

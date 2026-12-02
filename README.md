@@ -24,10 +24,6 @@ Guide pages live in `dist/guides/` and share `guide.css`. Give each guide a thre
 
 Use three to five relevant sources. Include at least one peer-reviewed meta-analysis, systematic review, or large study. Add reputable reporting or expert guidance where it contributes a distinct perspective. Identify what each source supports, distinguish research findings from practical suggestions, and link to the originals at the bottom.
 
-## Suggestion form
+## Contact links
 
-The homepage form posts to FormSubmit, which relays the visitor’s email address
-and suggestion to the public contact inbox. The inbox owner must confirm the
-first submission using FormSubmit’s activation email. A directly opened
-`index.html` preview opens a prefilled email draft instead. To test the hosted
-form behavior, serve `dist/` over HTTP as described above.
+The homepage and Contact Us page use Gmail compose links for email and content suggestions.
