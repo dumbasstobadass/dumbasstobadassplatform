@@ -81,14 +81,12 @@ a:hover .media-play { background: var(--accent); color: var(--on-accent); }
 .ribbon .wrap { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .ribbon span { color: var(--accent); font-weight: 700; }
 .topic-section { scroll-margin-top: 24px; }
-.topic-toggle { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-transform: inherit; text-align: left; cursor: pointer; }
-.topic-toggle:hover { color: var(--accent); }
-.topic-guides { border: 1px solid var(--line); padding: 14px; }
-.topic-guides > summary { cursor: pointer; font-weight: 700; list-style: none; }
-.topic-guides > summary::-webkit-details-marker { display: none; }
-.topic-guides > summary::after { content: "+"; float: right; color: var(--accent); }
-.topic-guides[open] > summary::after { content: "−"; }
-.topic-guides .grid3 { margin-top: 16px; }
+.more-guides { border: 1px solid var(--line); padding: 14px; margin-top: 14px; }
+.more-guides > summary { cursor: pointer; font-weight: 700; list-style: none; }
+.more-guides > summary::-webkit-details-marker { display: none; }
+.more-guides > summary::after { content: "+"; float: right; color: var(--accent); }
+.more-guides[open] > summary::after { content: "−"; }
+.more-guides .grid3 { margin-top: 16px; }
 .principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .principle { border-top: 1px solid var(--line); padding-top: 12px; }
 .principle p { margin-top: 6px; color: var(--muted); }

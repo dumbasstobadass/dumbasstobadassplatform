@@ -30,6 +30,8 @@ Guide pages live in `dist/guides/` and share `guide.css`. Give each guide a thre
 
 Use three to five relevant sources. Include at least one peer-reviewed meta-analysis, systematic review, or large study. Add reputable reporting or expert guidance where it contributes a distinct perspective. Identify what each source supports, distinguish research findings from practical suggestions, and link to the originals at the bottom.
 
+On the homepage, list guide cards newest first in each topic. Put up to three in the visible grid and place the rest under **More guides**. The initial guides share a publication batch and retain their existing order.
+
 ## Contact links
 
 The homepage and Contact Us page use Gmail compose links for email and content suggestions.
