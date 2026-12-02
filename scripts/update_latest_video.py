@@ -46,8 +46,16 @@ def channel_id():
 
 def latest_video(identifier):
     feed = ET.fromstring(fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={identifier}"))
-    if feed.findtext("yt:channelId", namespaces=NAMESPACES) != identifier:
-        raise ValueError("The YouTube feed did not identify the expected channel")
+    feed_id = feed.findtext("yt:channelId", namespaces=NAMESPACES)
+    atom_id = feed.findtext("atom:id", namespaces=NAMESPACES)
+    # YouTube may omit the UC prefix in the feed-level channel ID.
+    if feed_id:
+        valid_channel = feed_id in {identifier, identifier[2:]}
+    else:
+        valid_channel = atom_id in {f"yt:channel:{identifier}", f"yt:channel:{identifier[2:]}"}
+    if not valid_channel:
+        raise ValueError(f"Unexpected YouTube feed identity: channel={feed_id!r}, atom={atom_id!r}")
+    print(f"YouTube channel {identifier}: {len(feed.findall('atom:entry', NAMESPACES))} public feed entries")
     videos = []
     for entry in feed.findall("atom:entry", NAMESPACES):
         video_id = entry.findtext("yt:videoId", namespaces=NAMESPACES) or ""
