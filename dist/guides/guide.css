@@ -1,11 +1,11 @@
-body { border-top: 4px solid var(--lime); }
+body { border-top: 4px solid var(--accent); }
 .guide-wrap { width: min(790px, calc(100% - 32px)); margin-inline: auto; }
 .site-nav { padding-block: 18px; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .guide {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-top-color: var(--lime);
+  border-top-color: var(--accent);
   padding: clamp(18px, 5vw, 52px);
   margin-bottom: 28px;
   line-height: 1.65;
@@ -15,8 +15,8 @@ body { border-top: 4px solid var(--lime); }
 .guide h2 { font-size: clamp(28px, 4vw, 40px); margin: 18px 0 12px; }
 .guide h3 { font-size: 26px; margin: 24px 0 8px; }
 .guide p { max-width: 68ch; }
-.guide a { color: var(--lime); }
-.guide a:hover { color: var(--white); }
+.guide a { color: var(--accent); }
+.guide a:hover { color: var(--ink); }
 .reading-nav { display: flex; flex-wrap: wrap; gap: 2px 16px; }
 .reading-nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .guide section { border-top: 1px solid var(--line); margin-top: 24px; scroll-margin-top: 12px; }
