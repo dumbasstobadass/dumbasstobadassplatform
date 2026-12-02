@@ -47,13 +47,12 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 .footer-links{flex-wrap:wrap}
 .suggestion-panel{background:#fff;border:1px solid var(--line);border-radius:3px;padding:clamp(18px,4vw,36px)}
 .suggestion-panel a{text-decoration:underline;overflow-wrap:anywhere}
-.channel-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;margin:0 auto 28px;padding:clamp(16px,3vw,28px);background:#fff;border:1px solid var(--line);border-radius:3px}
+.channel-panel{margin:0 auto 28px;padding:clamp(16px,3vw,28px);background:#fff;border:1px solid var(--line);border-radius:3px}
 .channel-panel h2{margin:0 0 8px;font-size:clamp(21px,3vw,29px)}
-.channel-panel p{margin:0}
-.channel-links{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:4px;margin-top:8px}
-.channel-home{text-decoration:underline;text-underline-offset:3px}
+.channel-links{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:4px}
 .channel-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:760px){.channel-panel{grid-template-columns:1fr;gap:12px}.channel-panel .btn{justify-self:start}}
+.latest-upload-link{display:block}
+.latest-upload-link:hover .talk-title{text-decoration:underline}
 </style></head>
 <body><div class="topline"></div>
 <header class="wrap"><a class="brand" href="#"><span class="mark">D</span> DUMBASS TO BADASS</a><nav class="nav"><a href="#library">Research</a><a href="#talks">Talks</a><a href="./about.html" class="about-link">About</a><a class="join" href="#library">Start here ↗</a></nav></header>
@@ -64,16 +63,12 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 <main>
 <section class="wrap hero"><div class="hero-copy"><div class="eyebrow">KNOW MORE. DO BETTER.</div><h1 id="heroTitle">LESS LOST.<br><em>MORE CAPABLE.</em></h1><p>Nobody gives you a practice round for a job search, a first date, or the day you learn what an early cancellation fee is. Here’s a library for those days. Pick the thing you’re dealing with and see what you can do next.</p><div class="actions"><a class="btn" href="#library">Explore the library <span>↗</span></a><a class="btn secondary" href="#library">See the research summaries</a><a class="btn secondary" href="#talks">Go to the Talk Library</a></div></div><div class="hero-art" id="heroArt"><div class="art-caption"><span class="kicker">THE FIELD GUIDE</span><strong>THE CLIMB IS YOURS.</strong></div><img class="hero-illustration mountain-photo" src="./images/alpine-summit.png" alt="Snow-covered alpine peak in morning light"></div></section>
 <section class="wrap channel-panel" aria-labelledby="channels-title">
-  <div>
-    <h2 id="channels-title">Watch Dumbass to Badass</h2>
-    <p><a href="https://www.youtube.com/@DumbasstoBadass" class="channel-home">YouTube channel</a></p>
-    <nav class="channel-links" aria-label="Short videos">
-      <a href="https://www.youtube.com/@DumbasstoBadass/shorts">YouTube Shorts</a>
-      <a href="https://www.tiktok.com/@dumbasstobadass">TikTok</a>
-      <a href="https://www.instagram.com/dumbasstobadass/">Instagram Reels</a>
-    </nav>
-  </div>
-  <a class="btn" href="https://www.youtube.com/@DumbasstoBadass/videos">Latest uploads</a>
+  <h2 id="channels-title">Watch Dumbass to Badass</h2>
+  <nav class="channel-links" aria-label="Social channels">
+    <a href="https://www.youtube.com/@DumbasstoBadass">YouTube</a>
+    <a href="https://www.tiktok.com/@dumbasstobadass">TikTok</a>
+    <a href="https://www.instagram.com/dumbasstobadass/">Instagram</a>
+  </nav>
 </section>
 <section id="talks" class="speaker"><div class="wrap"><div class="section-head"><div><div class="kicker">The talk library</div><h2>Talks worth your time</h2></div><p>Pick a talk. If something sticks, check for notes or a transcript so you can come back to it.</p></div><div class="talk-search-feedback" id="talk-search-feedback" hidden>
   <p id="talk-search-status" role="status" tabindex="-1"></p>
@@ -81,6 +76,8 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 </div>
 <div id="guide-results" hidden><h3>Reading guides</h3><ul></ul></div>
 <div class="grid3" id="talk-results">
+<!-- Latest YouTube upload: start -->
+<!-- Latest YouTube upload: end -->
 <div class="card"><a class="speaker-media" href="https://www.ted.com/talks/mel_robbins_how_to_stop_screwing_yourself_over" target="_self" rel="noreferrer" aria-label="Watch Mel Robbins on TED"><img src="https://img.youtube.com/vi/Lp7E973zozc/hqdefault.jpg" alt="Mel Robbins speaking at TEDxSF" loading="lazy"><span class="media-play">▶ Watch the talk</span></a><span class="tag">Discipline · Communication</span><h3><a class="talk-title" href="https://www.ted.com/talks/mel_robbins_how_to_stop_screwing_yourself_over" target="_self">Mel Robbins: How to stop screwing yourself over</a></h3><p>You know that thing you’ll do as soon as you feel ready? Mel Robbins has a few words about how that arrangement is going.</p><div class="speaker-tools"><a href="https://www.ted.com/talks/mel_robbins_how_to_stop_screwing_yourself_over" target="_self" rel="noreferrer">WATCH + TRANSCRIPT ↗</a><button data-transcript="mel">READ NOTES ↗</button></div></div>
 <div class="card"><a class="speaker-media" href="https://www.youtube.com/watch?v=nRNUi4ebLis" target="_self" rel="noreferrer" aria-label="Watch Les Brown’s Georgia Dome speech on his official YouTube channel"><img src="https://img.youtube.com/vi/nRNUi4ebLis/hqdefault.jpg" alt="Les Brown speaking at the Georgia Dome" loading="lazy"><span class="media-play">▶ Official video</span></a><span class="tag">Resilience · Purpose</span><h3><a class="talk-title" href="https://www.youtube.com/watch?v=nRNUi4ebLis" target="_self">Les Brown: The Georgia Dome stadium speech</a></h3><p>Les Brown talks about what you do after a setback, when a good excuse to quit has already presented itself.</p><div class="speaker-tools"><a href="https://www.youtube.com/watch?v=nRNUi4ebLis" target="_self" rel="noreferrer">WATCH OFFICIAL VIDEO ↗</a><button data-transcript="les">READ NOTES ↗</button></div></div>
 <div class="card"><a class="speaker-media" href="https://www.ted.com/talks/esther_perel_the_secret_to_desire_in_a_long_term_relationship" target="_self" rel="noreferrer" aria-label="Watch Esther Perel on TED"><img src="https://cdn.prod.website-files.com/68a4ceab2a1eb85b0d214930/68dd81e9a2e0aa43b612d795_Rectangle%205-1.avif" alt="Esther Perel" loading="lazy"><span class="media-play">▶ Watch the talk</span></a><span class="tag">Relationships · Meaning</span><h3><a class="talk-title" href="https://www.ted.com/talks/esther_perel_the_secret_to_desire_in_a_long_term_relationship" target="_self">Esther Perel: The secret to desire in a long-term relationship</a></h3><p>You want somebody who feels like home. You might also want a little mystery from the person who knows exactly how you load the dishwasher. Esther Perel talks about making room for both.</p><div class="speaker-tools"><a href="https://www.ted.com/talks/esther_perel_the_secret_to_desire_in_a_long_term_relationship?view=transcript" target="_self" rel="noreferrer">WATCH + TRANSCRIPT ↗</a><button data-transcript="esther">READ NOTES ↗</button></div></div>

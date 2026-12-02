@@ -1,0 +1,93 @@
+"""Refresh the featured Talk Library card from the public YouTube uploads feed."""
+
+from datetime import datetime
+from html import escape
+from pathlib import Path
+import os
+import re
+from urllib.request import Request, urlopen
+import xml.etree.ElementTree as ET
+
+
+CHANNEL_URL = "https://www.youtube.com/@DumbasstoBadass"
+CHANNEL_ID = r"UC[A-Za-z0-9_-]{22}"
+VIDEO_ID = r"[A-Za-z0-9_-]{11}"
+NAMESPACES = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+
+START = "<!-- Latest YouTube upload: start -->"
+END = "<!-- Latest YouTube upload: end -->"
+
+
+def fetch(url):
+    request = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US"})
+    with urlopen(request, timeout=25) as response:
+        return response.read()
+
+
+def channel_id():
+    configured = os.environ.get("YOUTUBE_CHANNEL_ID", "").strip()
+    if configured:
+        if not re.fullmatch(CHANNEL_ID, configured):
+            raise ValueError("YOUTUBE_CHANNEL_ID is not a valid YouTube channel ID")
+        return configured
+
+    page = fetch(CHANNEL_URL + "/videos").decode("utf-8")
+    patterns = [
+        rf'"channelMetadataRenderer":\s*\{{[^}}]*?"externalId":\s*"({CHANNEL_ID})"',
+        rf'<meta\s+itemprop="channelId"\s+content="({CHANNEL_ID})"',
+        rf'/feeds/videos\.xml\?channel_id=({CHANNEL_ID})',
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, page)
+        if match:
+            return match[1]
+    raise ValueError("Could not resolve the channel handle. Set YOUTUBE_CHANNEL_ID to the channel’s public ID.")
+
+
+def latest_video(identifier):
+    feed = ET.fromstring(fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={identifier}"))
+    if feed.findtext("yt:channelId", namespaces=NAMESPACES) != identifier:
+        raise ValueError("The YouTube feed did not identify the expected channel")
+    videos = []
+    for entry in feed.findall("atom:entry", NAMESPACES):
+        video_id = entry.findtext("yt:videoId", namespaces=NAMESPACES) or ""
+        title = (entry.findtext("atom:title", namespaces=NAMESPACES) or "").strip()
+        published = entry.findtext("atom:published", namespaces=NAMESPACES)
+        if not re.fullmatch(VIDEO_ID, video_id) or not title or not published:
+            raise ValueError("The YouTube feed contained incomplete video metadata")
+        videos.append((datetime.fromisoformat(published.replace("Z", "+00:00")), video_id, title))
+    return max(videos, default=None)
+
+
+def card(video):
+    if video is None:
+        return ""
+    published, video_id, title = video
+    return f"""<article class="card latest-upload">
+  <a href="https://www.youtube.com/watch?v={video_id}" class="latest-upload-link">
+    <span class="speaker-media"><img src="https://img.youtube.com/vi/{video_id}/hqdefault.jpg" alt="" loading="lazy"><span class="media-play">Watch on YouTube</span></span>
+    <span class="tag">Dumbass to Badass · Latest upload</span>
+    <h3 class="talk-title">{escape(title)}</h3>
+  </a>
+  <p><time datetime="{published.date().isoformat()}">{published:%B %d, %Y}</time></p>
+</article>
+"""
+
+
+def main():
+    rendered = card(latest_video(channel_id()))
+    page = Path(__file__).resolve().parents[1] / "dist" / "index.html"
+    original = page.read_text(encoding="utf-8")
+    if original.count(START) != 1 or original.count(END) != 1:
+        raise ValueError("The featured video markers are missing or duplicated")
+    before, _, rest = original.partition(START)
+    _, separator, after = rest.partition(END)
+    if not separator:
+        raise ValueError("The featured video markers are out of order")
+    updated = before + START + "\n" + rendered + END + after
+    if updated != original:
+        page.write_text(updated, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
