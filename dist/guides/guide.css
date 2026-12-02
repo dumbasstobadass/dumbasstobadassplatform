@@ -30,3 +30,5 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .source-list li { margin-bottom: 12px; }
 .source-list span { display: block; color: #41444b; }
 .cite { margin-inline-start: .16em; }
+.reading-time { margin-top: 12px; color: #41444b; }
+.page-footer { display: flex; flex-wrap: wrap; gap: 12px 20px; color: #fff; padding-bottom: 24px; }

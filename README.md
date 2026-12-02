@@ -20,6 +20,6 @@ Open http://127.0.0.1:8000/. Check section navigation, topic disclosures and rea
 
 ## Library guide standard
 
-Guide pages live in `dist/guides/` and share `guide.css`. Give each guide a one-minute quick take, a three-minute path, and a six-minute path that adds examples, limits, or a practical exercise. The reading paths build on one another and times are approximate.
+Guide pages live in `dist/guides/` and share `guide.css`. Give each guide a three-minute read and a ten-minute path that adds examples, limits, and a practical exercise. The reading paths build on one another and times are approximate.
 
 Use three to five relevant sources. Include at least one peer-reviewed meta-analysis, systematic review, or large study. Add reputable reporting or expert guidance where it contributes a distinct perspective. Identify what each source supports, distinguish research findings from practical suggestions, and link to the originals at the bottom.
