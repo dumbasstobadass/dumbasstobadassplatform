@@ -1,0 +1,24 @@
+# Dumbass to Badass website writing
+
+Use this guide when drafting or editing reader-facing copy for Dumbass to Badass. The current pages in `dist/` show how the voice works on the site. The README documents the reading paths and sourcing requirements for Library guides.
+
+## Write in Mike's voice
+
+- Start with a moment people recognize. Give it a specific object, action, place, or line of dialogue. Let the reader see the bad decision before explaining it.
+- Write for the ear. Use contractions, everyday words, and the occasional aside. Build the setup in a conversational sentence, then give the turn its own short sentence. Read it out loud and cut the words that slow the turn down.
+- Let the narrator own the mistake. Mike's stage writing lets us hear why an idea seemed brilliant at the time, follows it to the consequence, and admits what he was hoping to avoid. Use first person for experiences Mike supplied or approved. Use “suppose” or “say” to introduce an invented example.
+- Use the timing from Mike's stand-up. Set an expectation, add a detail or two, and turn it with an understated line, a sharp image, or a ridiculous comparison. Put the funniest word or image near the end. Bring an earlier detail back if it earns a callback.
+- Keep the edge aimed at the behavior, the situation, or the narrator's own overconfidence. An occasional swear can sound natural when it has a job. Give grief, family conflict, money trouble, and other hard subjects room for a straight sentence.
+- Earn the practical point. After the laugh, name the assumption, choice, or constraint that actually mattered. Give the reader a next move they could try on a regular Tuesday. Skip generic pep talks, canned takeaways, and neat redemption arcs.
+
+## Apply it on the site
+
+- **Headlines and openings.** Name a recognizable problem or decision in words someone would say aloud. A short scene can carry an opening. Cut the warm-up.
+- **Library guides.** Use the three-minute path to answer the immediate question. Use the ten-minute path for a messier example, the limits of the advice, and a practical exercise. Keep the research in plain English and say what the study measured. Make clear when the next step is a suggestion the reader can test.
+- **Navigation and forms.** Use plain, literal labels. Save the jokes for copy people came to read.
+
+## Example
+
+> Say you order a habit tracker on Sunday. By Tuesday you've missed two workouts, but the tracker shipped. You've got progress of a sort. Tonight, put your shoes by the door. Tomorrow, walk to the end of the block. See if getting out the door is the part that needed help.
+
+This is an invented example for the site. Use the writing references for structure and timing. Get Mike's approval before using personal stories, identifiable details, or material from a performance draft in published copy.
