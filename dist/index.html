@@ -47,6 +47,13 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 .footer-links{flex-wrap:wrap}
 .suggestion-panel{background:#fff;border:1px solid var(--line);border-radius:3px;padding:clamp(18px,4vw,36px)}
 .suggestion-panel a{text-decoration:underline;overflow-wrap:anywhere}
+.channel-panel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;margin:0 auto 28px;padding:clamp(16px,3vw,28px);background:#fff;border:1px solid var(--line);border-radius:3px}
+.channel-panel h2{margin:0 0 8px;font-size:clamp(21px,3vw,29px)}
+.channel-panel p{margin:0}
+.channel-links{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:4px;margin-top:8px}
+.channel-home{text-decoration:underline;text-underline-offset:3px}
+.channel-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.channel-panel{grid-template-columns:1fr;gap:12px}.channel-panel .btn{justify-self:start}}
 </style></head>
 <body><div class="topline"></div>
 <header class="wrap"><a class="brand" href="#"><span class="mark">D</span> DUMBASS TO BADASS</a><nav class="nav"><a href="#library">Research</a><a href="#talks">Talks</a><a href="./about.html" class="about-link">About</a><a class="join" href="#library">Start here ↗</a></nav></header>
@@ -56,6 +63,18 @@ body,body *{font-family:'Nunito Sans',sans-serif!important}body{letter-spacing:n
 </form>
 <main>
 <section class="wrap hero"><div class="hero-copy"><div class="eyebrow">KNOW MORE. DO BETTER.</div><h1 id="heroTitle">LESS LOST.<br><em>MORE CAPABLE.</em></h1><p>Nobody gives you a practice round for a job search, a first date, or the day you learn what an early cancellation fee is. Here’s a library for those days. Pick the thing you’re dealing with and see what you can do next.</p><div class="actions"><a class="btn" href="#library">Explore the library <span>↗</span></a><a class="btn secondary" href="#library">See the research summaries</a><a class="btn secondary" href="#talks">Go to the Talk Library</a></div></div><div class="hero-art" id="heroArt"><div class="art-caption"><span class="kicker">THE FIELD GUIDE</span><strong>THE CLIMB IS YOURS.</strong></div><img class="hero-illustration mountain-photo" src="./images/alpine-summit.png" alt="Snow-covered alpine peak in morning light"></div></section>
+<section class="wrap channel-panel" aria-labelledby="channels-title">
+  <div>
+    <h2 id="channels-title">Watch Dumbass to Badass</h2>
+    <p><a href="https://www.youtube.com/@DumbasstoBadass" class="channel-home">YouTube channel</a></p>
+    <nav class="channel-links" aria-label="Short videos">
+      <a href="https://www.youtube.com/@DumbasstoBadass/shorts">YouTube Shorts</a>
+      <a href="https://www.tiktok.com/@dumbasstobadass">TikTok</a>
+      <a href="https://www.instagram.com/dumbasstobadass/">Instagram Reels</a>
+    </nav>
+  </div>
+  <a class="btn" href="https://www.youtube.com/@DumbasstoBadass/videos">Latest uploads</a>
+</section>
 <section id="talks" class="speaker"><div class="wrap"><div class="section-head"><div><div class="kicker">The talk library</div><h2>Talks worth your time</h2></div><p>Pick a talk. If something sticks, check for notes or a transcript so you can come back to it.</p></div><div class="talk-search-feedback" id="talk-search-feedback" hidden>
   <p id="talk-search-status" role="status" tabindex="-1"></p>
   <button type="button" id="talk-search-clear">Clear search</button>
