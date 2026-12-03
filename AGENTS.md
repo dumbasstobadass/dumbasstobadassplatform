@@ -1,5 +1,9 @@
 # Dumbass to Badass website writing
 
+## Mandatory brand and editorial governance
+
+All agents working on D2B must read and follow [BRAND_CONSTITUTION.md](BRAND_CONSTITUTION.md) and [EDITORIAL_PROTOCOL.md](EDITORIAL_PROTOCOL.md) before performing relevant work. These govern all content formats, research, drafting, editing, repurposing, scheduling, and publishing. Every agent-specific protocol must inherit the foundational principle: **Take the subject seriously without taking yourself too seriously.** Preserve the existing writing guidance below. Do not change approved brand standards without owner approval.
+
 Use this guide when drafting or editing reader-facing copy for Dumbass to Badass. The current pages in `dist/` show how the voice works on the site. The README documents the reading paths and sourcing requirements for Library guides.
 
 ## Write in Mike's voice
