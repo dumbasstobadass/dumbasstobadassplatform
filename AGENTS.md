@@ -6,6 +6,10 @@ All agents working on D2B must read and follow [BRAND_CONSTITUTION.md](BRAND_CON
 
 Use this guide when drafting or editing reader-facing copy for Dumbass to Badass. The current pages in `dist/` show how the voice works on the site. The README documents the reading paths and sourcing requirements for Library guides.
 
+## Content operations
+
+Follow [CONTENT_STRATEGY.md](CONTENT_STRATEGY.md), [PUBLISHING_PROTOCOL.md](PUBLISHING_PROTOCOL.md), [AGENT_ROLES.md](AGENT_ROLES.md), and [CONTENT_VAULT.md](CONTENT_VAULT.md). Explicit founder approval is mandatory before publishing any new public-facing content. Keep subscriber data and unpublished drafts out of this public repository.
+
 ## Write in Mike's voice
 
 - Start with a moment people recognize. Give it a specific object, action, place, or line of dialogue. Let the reader see the bad decision before explaining it.
