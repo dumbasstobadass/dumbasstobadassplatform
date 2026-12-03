@@ -10,7 +10,13 @@ header.wrap {
   align-items: center;
   gap: 12px 24px;
 }
-.brand { font: 800 clamp(24px, 3vw, 34px)/1 var(--display); text-decoration: none; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 16px);
+  font: 800 clamp(24px, 3vw, 34px)/1 var(--display);
+  text-decoration: none;
+}
 .nav, .footer-links, .channel-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
 .nav a, .footer-links a, .channel-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .nav a, .footer-links a { text-decoration: none; }

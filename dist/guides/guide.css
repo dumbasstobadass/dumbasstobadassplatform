@@ -2,6 +2,7 @@ body { border-top: 4px solid var(--accent); }
 .guide-wrap { width: min(790px, calc(100% - 32px)); margin-inline: auto; }
 .site-nav { padding-block: 18px; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-nav .logo-home { margin-inline-end: 10px; vertical-align: middle; }
 .guide {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -25,4 +26,4 @@ body { border-top: 4px solid var(--accent); }
 .source-list span { display: block; color: var(--muted); }
 .cite { margin-inline-start: .16em; }
 .reading-time { margin-top: 10px; color: var(--muted); }
-.page-footer { display: flex; flex-wrap: wrap; gap: 12px 20px; padding-bottom: 24px; }
+.page-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 24px; }
