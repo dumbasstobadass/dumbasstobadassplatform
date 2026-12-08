@@ -126,3 +126,27 @@ dialog::backdrop { background: #000c; }
   .grid3 { grid-template-columns: minmax(0,1fr); }
   .channel-panel, .speaker > .wrap, .section { padding-block: 22px 28px; }
 }
+
+.latest-posts { margin-block: 32px; }
+.latest-posts ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(10rem, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 4px 10px;
+  margin: 0 -4px;
+  list-style: none;
+  scroll-snap-type: x proximity;
+}
+.latest-posts li { display: flex; scroll-snap-align: start; }
+.latest-posts a {
+  flex: 1;
+  display: block;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top-color: var(--accent);
+  font: 800 1.35rem/1.12 var(--display);
+  text-decoration: none;
+}
+.latest-posts a:hover { text-decoration: underline; }
