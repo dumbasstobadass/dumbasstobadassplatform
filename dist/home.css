@@ -150,3 +150,36 @@ dialog::backdrop { background: #000c; }
   text-decoration: none;
 }
 .latest-posts a:hover { text-decoration: underline; }
+
+.talk-carousel .card[hidden] { display: none; }
+.talk-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+.talk-controls button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+.talk-controls button[aria-disabled="true"] { opacity: .55; cursor: default; }
+.talk-controls button:not([aria-disabled="true"]):hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+@media (max-width: 760px) {
+  .talk-carousel {
+    grid-template-columns: none;
+    grid-auto-columns: min(78vw, 340px);
+    grid-auto-flow: column;
+    overflow-x: auto;
+    padding-block: 4px 10px;
+    scroll-snap-type: x proximity;
+  }
+  .talk-carousel .card { scroll-snap-align: start; }
+}
