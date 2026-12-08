@@ -30,3 +30,9 @@ Follow [CONTENT_STRATEGY.md](CONTENT_STRATEGY.md), [PUBLISHING_PROTOCOL.md](PUBL
 > Say you order a habit tracker on Sunday. By Tuesday you've missed two workouts, but the tracker shipped. You've got progress of a sort. Tonight, put your shoes by the door. Tomorrow, walk to the end of the block. See if getting out the door is the part that needed help.
 
 This is an invented example for the site. Use the writing references for structure and timing. Get Mike's approval before using personal stories, identifiable details, or material from a performance draft in published copy.
+
+## Article previews and publication
+
+Use the current main site masthead and footer on every article, including private previews. Reuse the homepage markup and the same site styles. Adjust relative link and asset paths so they resolve from each article. A topic breadcrumb may sit below the masthead.
+
+Before sharing a preview or publishing, check each article for both the main masthead and footer. Confirm that their navigation, branding and assets match the homepage and that the links work from the article. Keep founder approval on the exact version that will go live.

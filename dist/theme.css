@@ -44,3 +44,11 @@ footer .site-logo { width: clamp(36px, 5vw, 48px); }
 button, input { font: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 ::selection { background: var(--accent); color: var(--on-accent); }
+
+.article-next {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+.article-next a { display: inline-block; padding-block: .4rem; }
