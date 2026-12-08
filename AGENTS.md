@@ -36,3 +36,7 @@ This is an invented example for the site. Use the writing references for structu
 Use the current main site masthead and footer on every article, including private previews. Reuse the homepage markup and the same site styles. Adjust relative link and asset paths so they resolve from each article. A topic breadcrumb may sit below the masthead.
 
 Before sharing a preview or publishing, check each article for both the main masthead and footer. Confirm that their navigation, branding and assets match the homepage and that the links work from the article. Keep founder approval on the exact version that will go live.
+
+## Site search
+
+Run `python3 scripts/build_search_index.py` from the repository root whenever published site content changes. Commit the rebuilt `dist/search-index.json` with the content. The homepage reads current talk and video cards directly so automatic video refreshes are searchable without rebuilding the index.

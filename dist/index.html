@@ -11,14 +11,22 @@
 <link rel="manifest" href="./site.webmanifest">
 <link rel="stylesheet" href="./theme.css">
 <link rel="stylesheet" href="./home.css">
+<script src="./site-search.js" defer></script>
 </head>
 <body>
 <header class="wrap"><a class="brand" href="#"><img class="site-logo" src="./images/D2B-logo.png" width="512" height="512" alt=""><span>DUMBASS TO BADASS</span></a><nav class="nav"><a href="#library">Research</a><a href="#talks">Talks</a><a href="./about.html" class="about-link">About</a><a href="#socials" class="socials-link">Socials</a><a href="./newsletter.html">Newsletter</a></nav></header>
-<form class="wrap talk-search" id="talk-search" role="search" aria-label="Search the library">
-  <input type="search" id="talk-query" aria-label="Search talks and guides" placeholder="Search by speaker, title, or topic" aria-controls="talk-results guide-results">
+<form class="wrap talk-search" id="site-search" role="search" aria-label="Search the website">
+  <input type="search" id="site-query" aria-label="Search the website" placeholder="Search articles, videos, topics, and more" aria-controls="search-results" maxlength="200">
   <button type="submit">Search</button>
 </form>
 <main>
+<section class="wrap site-search-results" id="search-results" aria-label="Search results" hidden>
+  <div class="search-results-heading">
+    <h2 id="search-status" role="status" tabindex="-1"></h2>
+    <button type="button" id="search-clear">Clear search</button>
+  </div>
+  <ul id="search-matches"></ul>
+</section>
 <section class="wrap hero">
   <h1 id="heroTitle">LESS LOST. <em>MORE CAPABLE.</em></h1>
   <div class="hero-art" id="heroArt"><img class="hero-illustration mountain-photo" src="./images/alpine-summit.png" alt="Snow-covered alpine peak in morning light"></div>
@@ -70,11 +78,7 @@
     <a href="https://www.instagram.com/dumbasstobadass/">Instagram</a>
   </nav>
 </section>
-<section id="talks" class="speaker"><div class="wrap"><div class="section-head"><div><div class="kicker">The talk library</div><h2 id="talks-title">Talks worth your time</h2></div><p>Pick a talk. If something sticks, check for notes or a transcript so you can come back to it.</p></div><div class="talk-search-feedback" id="talk-search-feedback" hidden>
-  <p id="talk-search-status" role="status" tabindex="-1"></p>
-  <button type="button" id="talk-search-clear">Clear search</button>
-</div>
-<div id="guide-results" hidden><h3>Reading guides</h3><ul></ul></div>
+<section id="talks" class="speaker"><div class="wrap"><div class="section-head"><div><div class="kicker">The talk library</div><h2 id="talks-title">Talks worth your time</h2></div><p>Pick a talk. If something sticks, check for notes or a transcript so you can come back to it.</p></div>
 <div role="group" aria-labelledby="talks-title">
 <div class="grid3 talk-carousel" id="talk-results">
 <article class="card">
@@ -200,15 +204,7 @@ esther:{title:"Esther Perel — The stories we bring to love",text:"This is an o
 document.querySelectorAll("[data-transcript]").forEach(b=>b.addEventListener("click",()=>{const n=notes[b.dataset.transcript];document.getElementById("modalTitle").textContent=n.title;document.getElementById("modalBody").innerHTML=n.text.replace(/\n/g,"<br>");document.getElementById("download").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([n.title+"\n\n"+n.text],{type:"text/plain"}));a.download=n.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".txt";a.click();URL.revokeObjectURL(a.href)};document.getElementById("modal").showModal()}));
 document.getElementById("closeModal").onclick=()=>document.getElementById("modal").close();
 
-const talkSearch = document.getElementById("talk-search");
-const talkQuery = document.getElementById("talk-query");
-const searchFeedback = document.getElementById("talk-search-feedback");
-const searchStatus = document.getElementById("talk-search-status");
-const normalizeTalkText = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-const talkCards = Array.from(document.querySelectorAll("#talk-results .card"), card => ({
-  card,
-  text: normalizeTalkText(Array.from(card.querySelectorAll(".tag, .talk-title, p"), item => item.textContent).join(" "))
-}));
+const talkCards = Array.from(document.querySelectorAll("#talk-results .card"));
 
 const talksPerPage = 3;
 const featuredTalks = talkCards.slice(0, 6);
@@ -218,13 +214,12 @@ const talkPrevious = document.getElementById("talk-previous");
 const talkNext = document.getElementById("talk-next");
 const talkPageStatus = document.getElementById("talk-page-status");
 let currentTalkPage = 0;
-let visibleTalks = featuredTalks;
 
 function renderTalkPage() {
-  const pageCount = Math.ceil(visibleTalks.length / talksPerPage);
+  const pageCount = Math.ceil(featuredTalks.length / talksPerPage);
   const start = currentTalkPage * talksPerPage;
-  const page = new Set(visibleTalks.slice(start, start + talksPerPage));
-  for (const entry of talkCards) entry.card.hidden = !page.has(entry);
+  const page = new Set(featuredTalks.slice(start, start + talksPerPage));
+  for (const card of talkCards) card.hidden = !page.has(card);
 
   talkControls.hidden = pageCount < 2;
   talkPrevious.setAttribute("aria-disabled", String(currentTalkPage === 0));
@@ -243,56 +238,6 @@ talkPrevious.addEventListener("click", () => moveTalkPage(talkPrevious, -1));
 talkNext.addEventListener("click", () => moveTalkPage(talkNext, 1));
 renderTalkPage();
 
-const guideResults = document.getElementById("guide-results");
-const guideResultList = guideResults.querySelector("ul");
-const guideEntries = Array.from(document.querySelectorAll(".topic-section .guide-title"), link => {
-  const card = link.closest(".card");
-  const topic = card.closest(".topic-section").querySelector("h2");
-  return {link, text: normalizeTalkText([link.textContent, card.querySelector("p").textContent, topic.textContent].join(" "))};
-});
-
-function filterLibrary() {
-  const query = talkQuery.value.trim();
-  const words = normalizeTalkText(query).split(/\s+/);
-  const matchesQuery = text => words.every(word => text.includes(word));
-  visibleTalks = query ? talkCards.filter(entry => matchesQuery(entry.text)) : featuredTalks;
-  currentTalkPage = 0;
-  renderTalkPage();
-  let count = visibleTalks.length;
-  guideResultList.replaceChildren();
-  if (query) {
-    for (const {link, text} of guideEntries) {
-      if (!matchesQuery(text)) continue;
-      const result = document.createElement("li");
-      result.append(link.cloneNode(true));
-      guideResultList.append(result);
-      count += 1;
-    }
-  }
-  guideResults.hidden = guideResultList.childElementCount === 0;
-  searchFeedback.hidden = !query;
-  searchStatus.textContent = "";
-  if (query) {
-    searchStatus.textContent = count
-      ? `${count} ${count === 1 ? "result" : "results"} for “${query}”`
-      : `No results for “${query}”.`;
-  }
-}
-talkSearch.addEventListener("submit", event => {
-  event.preventDefault();
-  filterLibrary();
-  if (!talkQuery.value.trim()) return;
-  document.getElementById("talks").scrollIntoView();
-  searchStatus.focus({preventScroll: true});
-});
-talkQuery.addEventListener("input", () => {
-  if (!talkQuery.value.trim()) filterLibrary();
-});
-document.getElementById("talk-search-clear").addEventListener("click", () => {
-  talkSearch.reset();
-  filterLibrary();
-  talkQuery.focus();
-});
 const videoLinks = document.querySelectorAll("a[data-youtube-id]");
 const videoDialog = document.getElementById("latest-video-dialog");
 const videoPlayer = document.getElementById("latest-video-player");
