@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: latest-youtube-video
@@ -14,6 +14,10 @@ concurrency:
 
 jobs:
   refresh:
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -25,8 +29,10 @@ jobs:
           YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
         run: python3 scripts/update_latest_video.py
       - name: Commit updated card
+        id: commit
         run: |
           if git diff --quiet -- dist/index.html; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
@@ -34,3 +40,12 @@ jobs:
           git add dist/index.html
           git commit -m 'Refresh latest YouTube upload'
           git push origin HEAD:main
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+  deploy-pages:
+    needs: refresh
+    if: ${{ needs.refresh.outputs.changed == 'true' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml

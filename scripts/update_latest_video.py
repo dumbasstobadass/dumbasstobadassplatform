@@ -5,6 +5,8 @@ from html import escape
 from pathlib import Path
 import os
 import re
+import time
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
@@ -20,8 +22,22 @@ END = "<!-- Latest YouTube upload: end -->"
 
 def fetch(url):
     request = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US"})
-    with urlopen(request, timeout=25) as response:
-        return response.read()
+    retry_delays = (2, 5)
+    for attempt in range(len(retry_delays) + 1):
+        try:
+            with urlopen(request, timeout=25) as response:
+                return response.read()
+        except HTTPError as exc:
+            if exc.code not in {429, 500, 502, 503, 504} or attempt == len(retry_delays):
+                raise
+            reason = f"HTTP {exc.code}"
+        except (URLError, TimeoutError) as exc:
+            if attempt == len(retry_delays):
+                raise
+            reason = type(exc).__name__
+        delay = retry_delays[attempt]
+        print(f"YouTube request failed ({reason}); retrying in {delay}s.", flush=True)
+        time.sleep(delay)
 
 
 def channel_id():
