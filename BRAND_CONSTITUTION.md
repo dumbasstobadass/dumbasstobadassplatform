@@ -42,16 +42,12 @@ We earn our audience's trust rather than exploit it. Our content, products, reco
 - Brand slogan: You don't have to have your shit together to start getting your shit together.
 - Governing principle: Take the subject seriously without taking yourself too seriously.
 
-## Content pillars
-- Career: professional reinvention and purpose.
-- Money: financial independence and better decisions.
-- Health: physical, mental, and spiritual development.
-- Relationships: dating, family, friendships, and communication.
+## Article categories
 
-Personal reinvention through better decision-making connects all four pillars.
+- **Self-Improvement** covers habits, discipline, decision-making and starting over.
+- **Dating & Relationships** covers dating, compatibility, communication and building healthier relationships.
 
-## Initial editorial allocation
-Starting 90-day allocation, subject to audience engagement: decision-making, discipline and reinvention 40%; relationships 20%; health 20%; career 10%; money 10%. This is a planning guideline, not a permanent brand value.
+Career, money, hard seasons and recovery can appear when they serve a practical question within an active category. Specialist coverage can develop through qualified contributors as the brand grows.
 
 ## Governance
 Apply this constitution alongside [EDITORIAL_PROTOCOL.md](EDITORIAL_PROTOCOL.md) and [AGENTS.md](AGENTS.md). Strategic business objectives, revenue targets, audience size, and media formats belong in separate planning documents.
