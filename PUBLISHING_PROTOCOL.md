@@ -10,7 +10,7 @@ Workflow: research → draft → fact-check and editorial review → founder app
 No new public-facing article, newsletter, video selection, original video, clip, caption or social post may be published without explicit founder approval of that asset/version. Approval is not inferred from silence, deadlines, or approval of a different asset. Record asset ID, version, approval status and approval date in a private operational record. Material edits require renewed approval. Rejected or deferred items remain unpublished. Scheduling and distribution may be automated after approval.
 
 ## Sunday delivery
-Send the editorial package described in CONTENT_STRATEGY.md to the founder, not subscribers. Founder can substitute a video or send recommendations to the vault. Publish only selected and approved content; if approval is late, hold the item.
+Send the editorial package described in CONTENT_STRATEGY.md to the founder, not subscribers. The weekly package contains one article and reel per active category and one featured founder video. Stagger the article/reel pairs and publish each article before its reel. Founder can substitute a video or send recommendations to the vault. Publish only selected and approved content; if approval is late, hold the item.
 
 ## Distribution
 Publish approved newsletter editions to the public archive and email only opted-in recipients through a configured mailing service. Include unsubscribe and avoid exposing subscriber addresses. Keep drafts, approval records and subscriber data outside public Git history. Verify links, citations, accessibility and publication outcome. Report failures rather than claiming success.
