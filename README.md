@@ -1,6 +1,6 @@
 # Dumbass to Badass
 
-The published files in `dist/` mirror [dumbasstobadass.com](https://dumbasstobadass.com/). The current snapshot is Sites version 44, source commit `be65a5c8200b2c3d0c48dced2cae4fd3009c854f`.
+The published files in `dist/` mirror [dumbasstobadass.com](https://dumbasstobadass.com/). The current snapshot is Sites version 45, source commit `95e9fda30e3845f234f78d26d2ec06c4cee993c5`.
 
 ## Local development
 
