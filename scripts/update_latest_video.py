@@ -97,15 +97,18 @@ def card(video):
 
 
 def main():
-    rendered = "".join(card(video) for video in latest_videos(channel_id()))
     page = Path(__file__).resolve().parents[1] / "dist" / "index.html"
     original = page.read_text(encoding="utf-8")
     if original.count(START) != 1 or original.count(END) != 1:
         raise ValueError("The featured video markers are missing or duplicated")
     before, _, rest = original.partition(START)
-    _, separator, after = rest.partition(END)
+    existing, separator, after = rest.partition(END)
     if not separator:
         raise ValueError("The featured video markers are out of order")
+    if not existing.strip():
+        print("The homepage has no active YouTube upload cards.")
+        return
+    rendered = "".join(card(video) for video in latest_videos(channel_id()))
     updated = before + START + "\n" + rendered + END + after
     if updated != original:
         page.write_text(updated, encoding="utf-8")

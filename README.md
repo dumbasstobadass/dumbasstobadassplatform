@@ -1,6 +1,6 @@
 # Dumbass to Badass
 
-Recovered from the original ChatGPT Sites Git repository. The public site matches saved Sites version 26, source commit `4680259c892c510335228c3ac3d30ad5feb5a233`. Version 19 was preserved in the original repository at `47916c87e68a9071488618639b26fbc5ed68e291`.
+The published files in `dist/` mirror [dumbasstobadass.com](https://dumbasstobadass.com/). The current snapshot is Sites version 44, source commit `be65a5c8200b2c3d0c48dced2cae4fd3009c854f`.
 
 ## Local development
 
@@ -22,7 +22,7 @@ directly from disk.
 
 - `.openai/hosting.json` records the original Sites project and document root. This import does not deploy to it.
 - The original tree contains two unreferenced Copperplate Gothic font binaries with all-rights-reserved notices. They were recovered locally and are excluded from this public repository pending confirmation of redistribution rights.
-- `OPS_OS_GITHUB_PUBLISH_PROTOCOL.md` preserves the later source-only workflow document with its private mirror identifier redacted. Its publishing instructions describe the historical workflow.
+- [Publishing instructions](OPS_OS_GITHUB_PUBLISH_PROTOCOL.md) document how the live site and this mirror are updated.
 
 ## Library guide standard
 
@@ -38,10 +38,4 @@ The homepage and Contact Us page use Gmail compose links for email and content s
 
 ## Recent YouTube uploads
 
-The **Refresh latest YouTube video** workflow checks the public uploads feed
-every 30 minutes and updates the three most recent video cards in **Watch Dumbass to Badass**.
-Run it manually from GitHub Actions to refresh sooner. If YouTube stops
-resolving the channel handle, set the repository Actions variable
-`YOUTUBE_CHANNEL_ID` to the public channel ID. A failed fetch leaves the
-existing cards in place. The workflow updates GitHub only. Any separately
-hosted copy needs its normal deployment to pick up a new card.
+The **Refresh latest YouTube video** workflow refreshes an active upload list. An empty list stays empty until cards are published again.
